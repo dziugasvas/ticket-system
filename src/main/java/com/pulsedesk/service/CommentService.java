@@ -1,5 +1,7 @@
-package com.pulsedesk;
+package com.pulsedesk.service;
 
+import com.pulsedesk.model.Comment;
+import com.pulsedesk.repository.CommentRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
