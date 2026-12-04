@@ -18,4 +18,8 @@ public class CommentService {
     public List<Comment> getAllComments() {
         return commentRepository.findAll();
     }
+
+    public void insertComments(Comment comment) {
+        commentRepository.save(comment);
+    }
 }

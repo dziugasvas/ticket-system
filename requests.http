@@ -2,3 +2,10 @@
 GET http://localhost:8080/comments
 
 ###
+
+POST http://localhost:8080/comments
+Content-Type: application/json
+
+{
+  "text": "Labas"
+}

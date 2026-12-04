@@ -2,9 +2,7 @@ package com.pulsedesk.controller;
 
 import com.pulsedesk.service.CommentService;
 import com.pulsedesk.model.Comment;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
 
@@ -21,5 +19,10 @@ public class CommentController {
     @GetMapping
     public List<Comment> getComments () {
         return commentService.getAllComments();
+    }
+
+    @PostMapping
+    public void addNewComments(@RequestBody Comment comment) { 
+        commentService.insertComments(comment);
     }
 }
