@@ -10,12 +10,14 @@ import java.util.List;
 @RequestMapping("/comments")
 
 public class CommentController {
+    private final CommentService commentService;
+
+    public CommentController(CommentService commentService) {
+        this.commentService = commentService;
+    }
+
     @GetMapping
     public List<Comment> getComments () {
-        return List.of(
-                new Comment(
-                        "Easy to use"
-                )
-        );
+        return commentService.getAllComments();
     }
 }

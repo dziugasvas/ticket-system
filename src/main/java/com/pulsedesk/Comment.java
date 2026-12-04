@@ -1,8 +1,16 @@
 package com.pulsedesk;
 
+import jakarta.persistence.Entity;
+import jakarta.persistence.GeneratedValue;
+import jakarta.persistence.Id;
+
 import java.time.LocalDateTime;
 
+@Entity
 public class Comment {
+
+    @Id
+    @GeneratedValue
     private Integer id;
     private String text;
     private LocalDateTime createdTime;
