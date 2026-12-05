@@ -20,6 +20,11 @@ public class TicketController {
     public List<Ticket> getTickets () {
         return ticketService.getAllTickets();
     }
-    
+
+    @GetMapping("/{ticketId}")
+    public Ticket getTicketById (@PathVariable Integer ticketId) {
+        return ticketService.getTicketById(ticketId);
+    }
+
 }
 
