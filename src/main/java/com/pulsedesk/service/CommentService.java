@@ -27,7 +27,7 @@ public class CommentService {
         return commentRepository.findAll();
     }
 
-    public void insertComments(Comment comment) {
+    public Comment insertComments(Comment comment) {
         commentRepository.save(comment);
 
         try {
@@ -46,5 +46,7 @@ public class CommentService {
         } catch (Exception e) {
             System.out.println("AI analysis failed: " + e.getMessage());
         }
+
+        return comment;
     }
 }

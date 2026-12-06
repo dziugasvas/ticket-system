@@ -22,7 +22,7 @@ public class CommentController {
     }
 
     @PostMapping
-    public void addNewComments(@RequestBody Comment comment) { 
-        commentService.insertComments(comment);
+    public Comment addNewComments(@RequestBody Comment comment) {
+        return commentService.insertComments(comment);
     }
 }
