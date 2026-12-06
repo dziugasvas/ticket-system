@@ -1,9 +1,12 @@
 package com.pulsedesk.client;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.pulsedesk.dto.AiResult;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestClient;
+import tools.jackson.databind.ObjectMapper;
 
 import java.util.List;
 import java.util.Map;
@@ -28,6 +31,7 @@ public class HuggingFaceClient {
     private final String apiUrl;
     private final String token;
     private final String model;
+    private final ObjectMapper objectMapper = new ObjectMapper();
 
 
     public HuggingFaceClient(@Value("${huggingface.api.url}") String apiUrl,
@@ -40,7 +44,7 @@ public class HuggingFaceClient {
         this.model = model;
     }
 
-    public String analyze(String commentText) {
+    public AiResult analyze(String commentText) {
         Map<String, Object> body = Map.of(
                 "model", model,
                 "temperature", 0.1,
@@ -50,13 +54,32 @@ public class HuggingFaceClient {
                 )
         );
 
-        return restClient.post()
+        ChatResponse response = restClient.post()
                 .uri(apiUrl)
                 .header("Authorization", "Bearer " + token)
                 .contentType(MediaType.APPLICATION_JSON)
                 .body(body)
                 .retrieve()
-                .body(String.class);
+                .body(ChatResponse.class);
+
+        String content = response.choices().get(0).message().content();
+
+        return objectMapper.readValue(content, AiResult.class);
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    record ChatResponse(List<Choice> choices) {
+
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    record Choice(Message message) {
+
+    }
+
+    @JsonIgnoreProperties(ignoreUnknown = true)
+    record Message(String content) {
+
     }
 
 }

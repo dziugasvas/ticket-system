@@ -16,4 +16,19 @@ GET http://localhost:8080/tickets
 ### GET request to example server
 GET http://localhost:8080/tickets/1
 
+### Naujas komentaras
+POST http://localhost:8080/comments
+Content-Type: application/json
 
+{
+  "text": "Love the new design!!"
+}
+
+### Visi komentarai
+GET http://localhost:8080/comments
+
+### Visi tiketai
+GET http://localhost:8080/tickets
+
+### Vienas tiketas
+GET http://localhost:8080/tickets/1

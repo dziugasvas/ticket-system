@@ -1,7 +1,11 @@
 package com.pulsedesk.service;
 
+import com.pulsedesk.client.HuggingFaceClient;
+import com.pulsedesk.dto.AiResult;
 import com.pulsedesk.model.Comment;
+import com.pulsedesk.model.Ticket;
 import com.pulsedesk.repository.CommentRepository;
+import com.pulsedesk.repository.TicketRepository;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -10,9 +14,13 @@ import java.util.List;
 public class CommentService {
 
     private final CommentRepository commentRepository;
+    private final TicketRepository ticketRepository;
+    private final HuggingFaceClient huggingFaceClient;
 
-    public CommentService(CommentRepository commentRepository) {
+    public CommentService(CommentRepository commentRepository, TicketRepository ticketRepository, HuggingFaceClient huggingFaceClient) {
         this.commentRepository = commentRepository;
+        this.ticketRepository = ticketRepository;
+        this.huggingFaceClient = huggingFaceClient;
     }
 
     public List<Comment> getAllComments() {
@@ -21,5 +29,22 @@ public class CommentService {
 
     public void insertComments(Comment comment) {
         commentRepository.save(comment);
+
+        try {
+            AiResult result = huggingFaceClient.analyze(comment.getText());
+
+            if (result.isCreateTicket()) {
+                Ticket ticket = new Ticket(
+                        comment.getId(),
+                        result.getTitle(),
+                        result.getCategory(),
+                        result.getPriority(),
+                        result.getSummary()
+                );
+                ticketRepository.save(ticket);
+            }
+        } catch (Exception e) {
+            System.out.println("AI analysis failed: " + e.getMessage());
+        }
     }
 }
