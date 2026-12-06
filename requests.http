@@ -15,3 +15,5 @@ GET http://localhost:8080/tickets
 
 ### GET request to example server
 GET http://localhost:8080/tickets/1
+
+
