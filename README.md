@@ -2,7 +2,7 @@
 
 A Spring Boot app where users leave comments and a Hugging Face AI model decides if a comment should become a support ticket. If yes, it creates a ticket with a title, category, priority and summary.
 
-(photo)
+<img width="1088" height="1120" alt="image" src="https://github.com/user-attachments/assets/553b7f8d-6059-4d20-912b-ad54e7f72e89" />
 
 ## Tech stack
 
