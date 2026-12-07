@@ -56,6 +56,14 @@ The app is deployed on Render using Docker.
 - `HF_TOKEN` is set as an environment variable in Render, so it's not stored in the code.
 - Every push to `main` deploys a new version automatically.
 
+## Running tests
+
+```
+./mvnw test
+```
+
+The tests check that a ticket is returned by ID, that a missing ticket returns 404 and that empty comments are rejected.
+
 ## API endpoints
 
 | Method | Endpoint | Description |
