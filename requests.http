@@ -1,34 +1,27 @@
-### GET request to example server
-GET http://localhost:8080/comments
-
-###
-
+### Submit a comment (becomes a ticket)
 POST http://localhost:8080/comments
 Content-Type: application/json
 
 {
-  "text": "Labas123"
+  "text": "The search button doesn't work"
 }
 
-### GET request to example server
-GET http://localhost:8080/tickets
-
-### GET request to example server
-GET http://localhost:8080/tickets/1
-
-### Naujas komentaras
+### Submit a comment (no ticket)
 POST http://localhost:8080/comments
 Content-Type: application/json
 
 {
-  "text": "fix search button!"
+  "text": "I love the new design!"
 }
 
-### Visi komentarai
+### Get all comments
 GET http://localhost:8080/comments
 
-### Visi tiketai
+### Get all tickets
 GET http://localhost:8080/tickets
 
-### Vienas tiketas
+### Get one ticket
 GET http://localhost:8080/tickets/1
+
+### Ticket not found (404)
+GET http://localhost:8080/tickets/999
