@@ -1,0 +1,75 @@
+# PulseDesk – Comment to Ticket
+
+A Spring Boot app where users leave comments and a Hugging Face AI model decides if a comment should become a support ticket. If yes, it creates a ticket with a title, category, priority and summary.
+
+![img.png](img.png)
+
+## Tech stack
+
+- Java 25, Spring Boot 4
+- Spring Data JPA + H2 (in-memory database)
+- Hugging Face API (`meta-llama/Llama-3.1-8B-Instruct`)
+- HTML, CSS, JavaScript for the UI
+
+## How it works
+
+1. A user submits a comment.
+2. The comment is saved to the database.
+3. The comment text is sent to the Hugging Face model.
+4. The model answers in JSON if it is a ticket, and if yes, it generates title, category, priority and summary.
+5. If it is a ticket, the ticket is saved and linked to the comment.
+6. If the AI request fails, the comment is still saved, because it's stored before calling the AI.
+
+## Project structure
+
+```
+controller  – REST endpoints
+service     – logic (save comment, call AI, create ticket)
+repository  – database access
+model       – Comment and Ticket classes
+dto         – AiResult (AI answer)
+client      – Hugging Face API calls
+```
+
+## Running locally
+
+You need Java 25 and a Hugging Face token (with Inference Providers access).
+
+```bash
+git clone https://github.com/dziugasvas/ticket-system.git
+cd ticket-system
+export HF_TOKEN=your_token
+./mvnw spring-boot:run
+```
+
+Then open: http://localhost:8080
+
+## API endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| POST | `/comments` | Submit a comment |
+| GET | `/comments` | Get all comments |
+| GET | `/tickets` | Get all tickets |
+| GET | `/tickets/{ticketId}` | Get one ticket (404 if not found) |
+
+Example:
+
+```bash
+curl -X POST http://localhost:8080/comments \
+  -H "Content-Type: application/json" \
+  -d '{"text": "The app crashes every time I log in"}'
+```
+
+## Hugging Face model
+
+The suggested models (flan-t5-base, Mistral-7B-Instruct, falcon-7b-instruct) returned
+`model_not_supported` when I tested them, so I used Llama-3.1-8B-Instruct. It's fast and cheap.
+
+The AI model temperature is 0.1, so the answers are more consistent and the JSON doesn't break.
+
+## Limitations
+
+- One comment creates at most one ticket.
+- The AI is not always 100% correct.
+- Data is lost when the app restarts.
