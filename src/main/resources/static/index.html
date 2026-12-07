@@ -68,6 +68,10 @@
     }
 
     async function submitComment() {
+        const button = document.querySelector("button");
+        button.disabled = true;
+        button.textContent = "Sending...";
+
         const text = document.getElementById("commentText").value;
 
         await fetch("/comments", {
@@ -80,6 +84,10 @@
 
         await loadTickets();
         await loadComments();
+
+        button.disabled = false;
+        button.textContent = "Submit";
+
     }
 
     loadTickets();

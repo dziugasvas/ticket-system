@@ -43,6 +43,11 @@ button {
 }
 button:hover { background: #2f5bb5; }
 
+button:disabled {
+    background: #999;
+    cursor: wait;
+}
+
 ul { margin: 0; padding: 0; list-style: none; }
 
 li {

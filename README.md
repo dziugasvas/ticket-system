@@ -2,6 +2,10 @@
 
 A Spring Boot app where users leave comments and a Hugging Face AI model decides if a comment should become a support ticket. If yes, it creates a ticket with a title, category, priority and summary.
 
+**Live demo:** https://pulsedesk-x2ne.onrender.com
+
+(hosted on Render's free tier, so the first request after inactivity may take about a minute)
+
 <img width="1088" height="1120" alt="image" src="https://github.com/user-attachments/assets/553b7f8d-6059-4d20-912b-ad54e7f72e89" />
 
 ## Tech stack
@@ -10,6 +14,7 @@ A Spring Boot app where users leave comments and a Hugging Face AI model decides
 - Spring Data JPA + H2 (in-memory database)
 - Hugging Face API (`meta-llama/Llama-3.1-8B-Instruct`)
 - HTML, CSS, JavaScript for the UI
+- Docker, Render (deployment)
 
 ## How it works
 
@@ -43,6 +48,13 @@ export HF_TOKEN=your_token
 ```
 
 Then open: http://localhost:8080
+
+## Deployment
+
+The app is deployed on Render using Docker.
+
+- `HF_TOKEN` is set as an environment variable in Render, so it's not stored in the code.
+- Every push to `main` deploys a new version automatically.
 
 ## API endpoints
 
