@@ -19,10 +19,14 @@ public class HuggingFaceClient {
             a ticket. INSTRUCTIONS: if a comment talks about how things could be improved or changed, consider it as\s
             a ticket! If it becomes a ticket, return a title, a category that must be one of those things mentioned\s
             (bug / feature / billing / account / other) If those first four don’t apply, then category is other.\s
-            Give a priority (low / medium / high). If a problem isn’t serious and threatening to our application,\s
-            it is low priority. If it’s more serious, then it’s medium priority. If it’s serious and must be fixed\s
-            as soon as possible, then it’s high priority. Category, priority must be hard coded and one of those things\s
-            that I’ve mentioned. Write a short summary (summarize the problem in as shortest sentence as possible).\s
+            Give a priority (low / medium / high). Priority rules: - high: the app crashes, data is lost, security \s
+            problems or payment/billing errors. (example : "My account was hacked", "App crashed on login", "I was \s
+            charged twice"). - medium: a feature does not work as expected, but the app is still usable (example: \s
+            "Search button doesn't respond", "Export to PDF format fails"). - low: small visual bugs, typos or just \s
+            improvement suggestions (example: "Button color is too dark", "Please add white/dark mode"). \s
+            Category, priority must be hard coded and one of those things that I’ve mentioned. The title must be \s
+            a short, clear label of the issue of 3-6 words in correct English, written in your own words. Never copy \s
+            the comment text. Summary: one full sentence that describes the problem in more detail than the title.\s
             If this comment should become a ticket, respond ONLY with valid JSON, no other text, in this exact format\s
             (As an example): {"createTicket": true, "title": "...", "category": "bug", "priority": "high", "summary":\s
             "..."}. If the comment should NOT become a ticket, respond: {"createTicket": false, "title": null,\s
