@@ -16,7 +16,9 @@ public class HuggingFaceClient {
 
     private static final String SYSTEM_PROMPT = """
             Our application user has left a comment. Your job is to analyze it and tell if the comment should become\s
-            a ticket. INSTRUCTIONS: if a comment talks about how things could be improved or changed, consider it as\s
+            a ticket. INSTRUCTIONS: Only create a ticket if the comment is about our application (its features, \s
+            account, billing or usage). Comments about unrelated things (e.g. "my car doesn't work") are NOT tickets. \s
+            If a comment talks about how things could be improved or changed, consider it as\s
             a ticket! If it becomes a ticket, return a title, a category that must be one of those things mentioned\s
             (bug / feature / billing / account / other). Categories: bug = something existing doesn't work; feature = \s
             request for new functionality; billing = payments, charges, refunds; account = login, password, profile \s
