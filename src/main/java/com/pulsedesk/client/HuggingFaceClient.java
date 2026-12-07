@@ -18,7 +18,9 @@ public class HuggingFaceClient {
             Our application user has left a comment. Your job is to analyze it and tell if the comment should become\s
             a ticket. INSTRUCTIONS: if a comment talks about how things could be improved or changed, consider it as\s
             a ticket! If it becomes a ticket, return a title, a category that must be one of those things mentioned\s
-            (bug / feature / billing / account / other) If those first four don’t apply, then category is other.\s
+            (bug / feature / billing / account / other). Categories: bug = something existing doesn't work; feature = \s
+            request for new functionality; billing = payments, charges, refunds; account = login, password, profile \s
+            access; If those first four don’t apply, then category is other.\s
             Give a priority (low / medium / high). Priority rules: - high: the app crashes, data is lost, security \s
             problems or payment/billing errors. (example : "My account was hacked", "App crashed on login", "I was \s
             charged twice"). - medium: a feature does not work as expected, but the app is still usable (example: \s
