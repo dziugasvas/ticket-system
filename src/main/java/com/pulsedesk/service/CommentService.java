@@ -6,7 +6,9 @@ import com.pulsedesk.model.Comment;
 import com.pulsedesk.model.Ticket;
 import com.pulsedesk.repository.CommentRepository;
 import com.pulsedesk.repository.TicketRepository;
+import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -28,6 +30,10 @@ public class CommentService {
     }
 
     public Comment insertComments(Comment comment) {
+        if (comment.getText() == null || comment.getText().isBlank()) {
+            throw new ResponseStatusException(HttpStatus.BAD_REQUEST, "Comment text cannot be empty");
+        }
+
         commentRepository.save(comment);
 
         try {
