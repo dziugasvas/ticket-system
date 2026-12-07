@@ -42,9 +42,8 @@
 
         for (const ticket of tickets) {
             const li = document.createElement("li");
-            li.innerHTML = `<strong>#${ticket.id}</strong>
-                <span class="${ticket.priority}">[${ticket.priority}]</span>
-                ${ticket.category}: <strong>${ticket.title}</strong>
+            li.innerHTML = `<strong>${ticket.title}</strong> <small>Category: ${ticket.category} ·
+                Priority: <span class="${ticket.priority}">${ticket.priority}</span></small>
                 <small>${ticket.summary}</small>`;
             list.appendChild(li);
         }
@@ -63,7 +62,7 @@
 
         for (const comment of comments) {
             const li = document.createElement("li");
-            li.textContent = `${comment.text}`;
+            li.innerHTML = `${comment.text} <small>${new Date(comment.createdTime).toLocaleString()}</small>`;
             list.appendChild(li);
         }
     }
