@@ -42,7 +42,10 @@
 
         for (const ticket of tickets) {
             const li = document.createElement("li");
-            li.textContent = `[${ticket.priority}] ${ticket.category}: ${ticket.title}`;
+            li.innerHTML = `<strong>#${ticket.id}</strong>
+                <span class="${ticket.priority}">[${ticket.priority}]</span>
+                ${ticket.category}: <strong>${ticket.title}</strong>
+                <small>${ticket.summary}</small>`;
             list.appendChild(li);
         }
     }
