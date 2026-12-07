@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>PulseDesk</title>
+</head>
+<body>
+<h1>PulseDesk</h1>
+
+<h2>Leave a comment</h2>
+<textarea id="commentText" rows="4" cols="50"></textarea>
+<br>
+<button onclick="submitComment()">Submit</button>
+
+<h2>Comments</h2>
+<ul id="commentsList"></ul>
+
+<h2>Tickets</h2>
+<ul id="ticketsList"></ul>
+
+<script>
+    async function loadTickets() {
+        const response = await fetch("/tickets");
+        const tickets = await response.json();
+
+        const list = document.getElementById("ticketsList");
+        list.innerHTML = "";
+
+        for (const ticket of tickets) {
+            const li = document.createElement("li");
+            li.textContent = `[${ticket.priority}] ${ticket.category}: ${ticket.title}`;
+            list.appendChild(li);
+        }
+    }
+
+    async function loadComments() {
+        const response = await fetch("/comments");
+        const comments = await response.json();
+
+        const list = document.getElementById("commentsList");
+        list.innerHTML = "";
+
+        for (const comment of comments) {
+            const li = document.createElement("li");
+            li.textContent = `${comment.text}`;
+            list.appendChild(li);
+        }
+    }
+
+    async function submitComment() {
+        const text = document.getElementById("commentText").value;
+
+        await fetch("/comments", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ text: text })
+        });
+
+        document.getElementById("commentText").value = "";
+
+        await loadTickets();
+        await loadComments();
+    }
+
+    loadTickets();
+    loadComments();
+</script>
+</body>
+</html>

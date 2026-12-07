@@ -21,7 +21,7 @@ POST http://localhost:8080/comments
 Content-Type: application/json
 
 {
-  "text": "Love the new design!!"
+  "text": "fix search button!"
 }
 
 ### Visi komentarai
