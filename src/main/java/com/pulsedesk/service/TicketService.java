@@ -21,12 +21,8 @@ public class TicketService {
         return ticketRepository.findAll();
     }
 
-    public void insertTickets(Ticket ticket) {
-        ticketRepository.save(ticket);
-    }
-
     public Ticket getTicketById(Integer id) {
         return ticketRepository.findById(id)
-        .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND,id + " not found"));
+                .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "Ticket " + id + " not found"));
     }
 }
