@@ -1,8 +1,8 @@
-# PulseDesk – Comment to Ticket
+# PulseDesk – Comment to Ticket app
 
 A Spring Boot app where users leave comments and a Hugging Face AI model decides if a comment should become a support ticket. If yes, it creates a ticket with a title, category, priority and summary.
 
-![img.png](img.png)
+(photo)
 
 ## Tech stack
 
@@ -63,8 +63,7 @@ curl -X POST http://localhost:8080/comments \
 
 ## Hugging Face model
 
-The suggested models (flan-t5-base, Mistral-7B-Instruct, falcon-7b-instruct) returned
-`model_not_supported` when I tested them, so I used Llama-3.1-8B-Instruct. It's fast and cheap.
+The suggested models (flan-t5-base, Mistral-7B-Instruct, falcon-7b-instruct) are no longer supported by Hugging Face Inference Providers, so I used Llama-3.1-8B-Instruct. It's fast and cheap.
 
 The AI model temperature is 0.1, so the answers are more consistent and the JSON doesn't break.
 
